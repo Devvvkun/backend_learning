@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+    <meta charset="utf-8">          
+    <meta http-equiv = "X-UA-Compatible" content = "IE = edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Troop Group Climbing Center</title>
+	<link href = "styles/bootstrap.min.css" rel = "stylesheet">
+    <link href = "styles/TGBS.css" rel = "stylesheet">
+    <link href = "styles/cube.css" rel = "stylesheet">
+        
+	</head>
+    <style>
+        #bgcont {	
+	background-color: transparent;
+}
+.wrap {
+    position: relative;
+	perspective: 800px;
+	perspective-origin: 50% 50px;
+    top: 40px;
+    left: 0;
+    height: 220px;
+    width: 200px;
+    margin: 0 auto;
+	background-color: transparent;
+	z-index: 200;
+}
+
+.cube {
+	position: relative;
+	width: 200px;
+	transform-style: preserve-3d;
+}
+
+.cube div {
+	position: absolute;
+	width: 200px;
+	height: 200px;
+}
+
+.back {
+	transform: translateZ(-100px) rotateY(180deg);
+    background-image: url(../images/wall-back2.png);
+    background-size: contain;
+    background-repeat: no-repeat;
+    z-index: 1;
+}
+.back2 {
+	transform: translateZ(-20px) translateX(00px);
+    background-image: url(../images/wall-inner-l2.png);
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: bottom;
+    z-index: 1;
+}
+.right {
+	transform: rotateY(-270deg) translateX(150px);
+	transform-origin: top right;
+    background-color: transparent;
+}
+.left {
+	transform: rotateY(270deg) translateX(-100px);
+	transform-origin: center left;
+    background-image: url(../images/wall-logo.png);
+    background-size: auto;
+    background-repeat: no-repeat;
+    background-position: bottom;
+}
+.left-main {
+	transform: rotateY(270deg) translateX(-20px);
+	transform-origin: center left;
+    background-image: url(../images/wall-inner-main2.png);
+    background-size: auto;
+    background-repeat: no-repeat;
+    background-position: bottom;
+    z-index: -1;
+}
+.left-up {
+	transform: rotateY(270deg) translateX(-220px) translateZ(-100px);
+	transform-origin: center left;
+    background-image: url(../images/wall-inner-r.u2.png);
+    background-size: auto;
+    background-repeat: no-repeat;
+    background-position: bottom;
+}
+.left-lo {
+	transform: rotateY(270deg) rotateX(26.57deg) translateX(-219.5px) translateZ(-89px) translateY(-33px); /*26.57-63.43deg*/
+	transform-origin: center left;
+    background-image: url(../images/wall-inner-r.lo2.png);
+    background-size: auto;
+    background-repeat: no-repeat;
+    background-position: bottom;
+}
+.top {
+	transform: rotateX(-90deg) translateY(-100px);
+	transform-origin: top center;
+    background-color: transparent;
+}
+.bottom {
+	transform: rotateX(90deg) translateY(100px) scaley(1.25);
+	transform-origin: bottom center;
+    background-image: url(../images/wall-floor2.png);
+    background-size: 200px 200px;
+    border-bottom-right-radius: 60px;
+    border-top-left-radius: 50px;
+    border-top-right-radius: 50px;
+    box-shadow:0px 0px 80px darkslategrey;
+}
+.front {
+	transform: translateZ(100px);
+    background-image: url(../images/wall-front2.png);
+    background-size: auto;
+    background-repeat: no-repeat;
+    background-position: bottom;
+    z-index: 1;
+}
+.front-behind {
+	transform: translateZ(100px);
+    background-image: url(../images/wall-front-behind2.png);
+    background-size: auto;
+    background-repeat: no-repeat;
+    background-position: bottom;
+    z-index: -5;
+}
+
+@keyframes spin {
+	from { transform: rotateY(0); }
+	to { transform: rotateY(360deg); }
+}
+
+.cube {
+	animation: spin 9s infinite linear;
+}
+.redbox {
+    background-image: url(../images/red-left.png), url(../images/red-right.png);
+    background-repeat: no-repeat, no-repeat;
+    background-position: left, right;
+    background-size: calc(100% - 70px) 100%, 71px 100%;
+}
+.bluebox {
+    height: 50px;
+    position: relative;
+    display: inline-block;
+    margin: 0 25px;
+    line-height: 50px;
+    background-color: blue;
+    padding: 0 10px;
+    color: aliceblue;
+    border-top-left-radius: 15px;
+    border-top-right-radius: 15px;
+}
+
+.bluebox:before, .bluebox:after {
+    content: "";
+    display: inline-block;
+    width: 25px;
+    height: 50px;
+    position: absolute;
+    top: 15px;
+    background-repeat: no-repeat;
+    background-color: red;
+    z-index: -1;
+}
+
+.bluebox:before {
+    left: -15px;
+}
+
+.bluebox:after {
+    right: -15px;
+}
+
+
+#cubetest li a {
+        padding-top: 44px;
+        background: url(../images/Hold2.png) center top no-repeat;
+        position: relative;
+        display: block;
+        width: 100%;
+        text-align: center;
+        white-space: nowrap;
+}
+#cubetest li {
+        list-style: none;
+        display: inline-block;
+        width: 100px;
+}
+.quotetest {
+        background-color: beige;
+        background-image: url(../images/HoldsBG-01-01.png);
+        background-size: cover;
+        color: #fff;
+        position: relative;
+        z-index: 1;
+        padding: 10px 0;
+        text-align: center;
+}
+.quotetest:after {
+        background: inherit;
+        bottom: 0;
+        content: '';
+        display: block;
+        height: 100%;
+        left: 0;
+        position: absolute;
+        right: 0;
+        transform: skewY(-1.5deg);
+        transform-origin: 100%;
+        z-index: -1;
+}
+.quotetest:before {
+        background: inherit;
+        top: 0;
+        content: '';
+        display: block;
+        height: 100%;
+        left: 0;
+        position: absolute;
+        right: 0;
+        transform: skewy(-1.5deg);
+        transform-origin: 00%;
+        z-index: -1;
+}   
+    </style>
+	<body>
+        <%= name %>
+        <nav class="navbar navbar-default navbar-static-top">
+  <div class="container-fluid">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#myNavbar">
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span> 
+      </button>
+      <a class="navbar-brand" href="#"><img src="images/TG-Logo.png" id="tg-logo"/></a>
+    </div>
+    <div class="collapse navbar-collapse" id="myNavbar">
+        <ul class="nav navbar-nav nav-left">
+        <li><a href="#"><img src="images/Hold1.png"/><br>COURSES</a></li>
+        <li><a href="#"><img src="images/Hold2.png"/><br>MEMBERSHIP</a></li>
+        <li><a href="#"><img src="images/Hold3.png"/><br>GALLERY</a></li>
+        </ul>
+        <ul class="nav navbar-nav nav-right">
+        <li><a href="#"><img src="images/Hold4.png"/><br>ON THE WALL</a></li>
+        <li><a href="#"><img src="images/Hold5.png"/><br>ABOUT</a></li>
+        <li><a href="#"><img src="images/Hold6.png"/><br>CONTACT</a></li>
+        </ul>
+    </div>
+  </div>
+</nav>
+    <div class="jumbotron text-center">
+        <div>
+            <h1>Climbing for everyone</h1>
+            <p>Come climb with us today!</p> 
+        </div>
+    </div>
+   <!-- Container (About Section) -->
+    <div id="intro" class="container-fluid text-center">
+        <div class="row bg-orange pads">
+            <div class="col-sm-6 col-sm-offset-3">
+            <h2>Welcome to Troop Group!</h2><br>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p><br>
+                <button class="btn btn-default btn-lg"><h4>Get in Touch</h4></button>   
+            </div>
+        </div>
+
+<!-- Climbing Centre Animation -->
+        <div class="container" id="bgcont">
+            <div class="wrap">
+                <div class="cube">
+                    <div class="front"></div>
+                    <div class="front-behind"></div>
+                    <div class="back"></div>
+                    <div class="back2"></div>
+                    <div class="top"></div>
+                    <div class="bottom"></div>
+                    <div class="left"></div>
+                    <div class="left-main"></div>
+                    <div class="left-up"></div>
+                    <div class="left-lo"></div>
+                    <div class="right"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+        
+    <div id="courses" class="container bg-white pads bottom-paddingx3">
+        <div class="row">
+            <div class="col-sm-8 col-sm-offset-2 text-center bottom-padding">
+                <h2>Courses</h2><br>
+                <hp>Our range of courses are designed for complete novices through to expert climbers. All of our instructors are certified and have many years experience.</hp>
+                <h4>Choose a course that's right for you:</h4>
+            </div>
+        </div>
+        <div class="row bottom-padding">
+                <div class="col-sm-4 col-xs-6">
+                    <div class="panel panel-default text-center">
+                        <div class="panel-body">
+                            
+                        </div>
+                        <div class="panel-footer">
+                        <h4>Taster</h4>
+                        <p>An introduction to indoor climbing</p>
+                        <h3>£15</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-4 col-xs-6">
+                    <div class="panel panel-default text-center">
+                        <div class="panel-body">
+                            
+                        </div>
+                        <div class="panel-footer">
+                        <h4>Bouldering</h4>
+                        <p>Master the basic techniques of bouldering in 4 sessions</p>
+                        <h3>£70</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-4 col-xs-6">
+                    <div class="panel panel-default text-center">
+                        <div class="panel-body">
+                            
+                        </div>
+                        <div class="panel-footer">
+                        <h4>Rope climbing</h4>
+                        <p>Learn how to belay & more</p>
+                        <h3>£35</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-4 col-xs-6">
+                    <div class="panel panel-default text-center">
+                        <div class="panel-body">
+                            
+                        </div>
+                        <div class="panel-footer">
+                        <h4>Abseiling</h4>
+                        <p>2 hour session with 4 abseils</p>
+                        <h3>£30</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-4 col-xs-6">
+                    <div class="panel panel-default text-center">
+                        <div class="panel-body">
+                            
+                        </div>
+                        <div class="panel-footer">
+                        <h4>Strength & Conditioning</h4>
+                        <p>Specialist sessions in our gym</p>
+                        <h3>£20</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-4 col-xs-6">
+                    <div class="panel panel-default text-center">
+                        <div class="panel-body">
+                            
+                        </div>
+                        <div class="panel-footer">
+                        <h4>First Aid</h4>
+                        <p>1 day course for if the worst happens</p>
+                        <h3>£85</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    
+    <div id="membership" class="container bg-green pads">
+        <div class="col-sm-6 col-sm-offset-3 text-center bottom-padding">
+            <h2>Membership</h2>
+            <h4>Our flexible memberships start at just £19 per month</h4>
+        </div>
+        <div class="row text-center">
+            <div class="col-sm-4 col-xs-12 col-center col-min">
+            <div class="panel panel-default text-center">
+            <div class="panel-heading">
+                <h1>Squirrel</h1>
+            </div>
+            <div class="panel-body">
+                <table class="table">
+                <tbody>
+                <tr>
+                    <td>Limited Access</td>
+                    <td>Off-peak hours only</td>
+                </tr>
+                <tr>
+                    <td>10 Visits</td>
+                    <td>Visit 10 times per month</td>
+                </tr>
+                <tr>
+                    <td>1-2-1 Training</td>
+                    <td>1 private training session</td>
+                </tr>
+                <tr>
+                    <td>Contract</td>
+                    <td>12 month term</td>
+                </tr>
+                </tbody>
+            </table>
+            </div>
+            <div class="panel-footer">
+                <h3>£19</h3>
+                <h4>per month</h4>
+                <button class="btn btn-lg">Sign Up</button>
+            </div>
+            </div>      
+            </div>     
+        <div class="col-sm-4 col-xs-12 col-center col-min">
+            <div class="panel panel-default text-center">
+                <div class="panel-heading">
+                <h1>Ibex</h1>
+            </div>
+            <div class="panel-body">
+            <table class="table">
+                <tbody>
+                <tr>
+                    <td>Anytime Access</td>
+                    <td>Peak or off-peak hours</td>
+                </tr>
+                <tr>
+                    <td>12 Visits</td>
+                    <td>Visit as many times you like</td>
+                </tr>
+                <tr>
+                    <td>1-2-1 Training</td>
+                    <td>2 private training sessions</td>
+                </tr>
+                <tr>
+                    <td>Contract</td>
+                    <td>6 month term</td>
+                </tr>
+                </tbody>
+            </table>
+            </div>
+            <div class="panel-footer">
+                <h3>£34</h3>
+                <h4>per month</h4>
+                <button class="btn btn-lg">Sign Up</button>
+            </div>
+            </div>      
+        </div>       
+        <div class="col-sm-4 col-xs-12 col-center col-min">
+            <div class="panel panel-default text-center">
+            <div class="panel-heading">
+                <h1>Monkey</h1>
+            </div>
+            <div class="panel-body">
+                <table class="table">
+                <tbody>
+                <tr>
+                    <td>Anytime Access</td>
+                    <td>Peak or off-peak hours</td>
+                </tr>
+                <tr>
+                    <td>Unlimited Visits</td>
+                    <td>Visit as many times you like</td>
+                </tr>
+                <tr>
+                    <td>1-2-1 Training</td>
+                    <td>4 private training sessions</td>
+                </tr>
+                <tr>
+                    <td>Contract</td>
+                    <td>3 month term</td>
+                </tr>
+                </tbody>
+            </table>
+            </div>
+            <div class="panel-footer">
+                <h3>£49</h3>
+                <h4>per month</h4>
+                <button class="btn btn-lg">Sign Up</button>
+            </div>
+            </div>      
+        </div>    
+        </div>
+    </div>
+
+
+        <!-- jquery script locally called -->
+		<script src ="scripts/jquery-1.11.3.min.js"></script>
+		<script src = "scripts/bootstrap.min.js"></script>
+    <script src = "scripts/offcanvas.js"></script>
+        
+	</body>
+</html>
